@@ -1,0 +1,39 @@
+; HeapSamples.asm — demonstrates Module 5 heap allocation
+ 
+; -------------------------------------------------------
+; Sample 1: Basic alloc and free
+;   Allocate 16 bytes, write a value, read it back, free
+; -------------------------------------------------------
+Sample 1: Basic Heap Alloc
+assembly; Allocate 16 bytes and store a value
+movi r1, #16        ; size = 16 bytes
+alloc r1, r2        ; r2 = address of allocated block (0 if failed)
+cmpi r2, #0         ; check if alloc succeeded
+je #20              ; if r2 == 0, jump past body to exit
+movi r3, #99        ; value to store
+movrm r2, r3        ; memory[r2] = 99
+movmr r4, r2        ; r4 = memory[r2]
+printr r4           ; print 99
+freememory r2       ; free the block
+exit
+ 
+; -------------------------------------------------------
+; Sample 2: Multiple allocs and frees
+;   Allocate two blocks, free first, reallocate
+; -------------------------------------------------------
+Sample 2: Multiple Allocs
+assembly; Allocate two blocks, free one, reallocate
+movi r1, #32        ; size = 32 bytes
+alloc r1, r2        ; r2 = first block
+movi r1, #16        ; size = 16 bytes
+alloc r1, r3        ; r3 = second block
+freememory r2       ; free first block (creates a hole)
+movi r1, #24        ; size = 24 bytes (fits in freed hole after compaction)
+alloc r1, r4        ; r4 = new block (reuses freed space)
+movi r5, #42
+movrm r4, r5        ; store 42 in new block
+movmr r6, r4        ; read it back
+printr r6           ; print 42
+freememory r3       ; free remaining blocks
+freememory r4
+exit

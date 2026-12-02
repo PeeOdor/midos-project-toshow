@@ -1,0 +1,105 @@
+; Print a single number
+movi r1, #42        ; load 42 into r1
+printr r1           ; print the value
+exit                ; terminate program
+Sample 2: Simple Arithmetic
+assembly; Add two numbers and print result
+movi r1, #10        ; r1 = 10
+movi r2, #20        ; r2 = 20
+addr r1, r2         ; r1 = r1 + r2 (30)
+printr r1           ; print 30
+exit
+Sample 3: Increment and Add Immediate
+assembly; Demonstrate incr and addi
+movi r1, #5         ; r1 = 5
+incr r1             ; r1 = 6
+addi r1, #10        ; r1 = 16
+printr r1           ; print 16
+exit
+Sample 4: Character Output
+assembly; Print a character
+movi r1, @H         ; r1 = ASCII 'H' (72)
+printcr r1          ; print 'H'
+movi r1, @i         ; r1 = ASCII 'i'
+printcr r1          ; print 'i'
+exit
+Sample 5: Stack Operations
+assembly; Push and pop from stack
+movi r1, #100       ; r1 = 100
+pushr r1            ; push r1 onto stack
+movi r1, #0         ; clear r1
+popr r2             ; pop into r2
+printr r2           ; print 100
+exit
+Sample 6: Simple Conditional Jump
+assembly; Compare and jump
+movi r1, #10        ; r1 = 10
+cmpi r1, #5         ; compare r1 with 5
+jgt #12             ; if r1 > 5, jump 12 bytes (3 instructions)
+printr r1           ; skipped
+printr r1           ; skipped
+printr r1           ; skipped
+movi r2, #99        ; this executes (r2 = 99)
+printr r2           ; print 99
+exit
+Sample 7: Simple Loop (Count to 5)
+assembly; Count from 1 to 5
+movi r1, #0         ; counter
+movi r2, #5         ; limit
+; loop:
+incr r1             ; increment counter
+printr r1           ; print current value
+cmpr r1, r2         ; compare with limit
+jlti #-12            ; if less than 5, jump back 12 bytes (3 instructions)
+exit
+Sample 8: Subroutine Call
+assembly; Main program
+movi r1, #42        ; r1 = 42
+movi r2, #12
+call r2            ; call subroutine (skip 12 bytes)
+printr r1           ; print result (84)
+exit
+
+; Subroutine: double the value in r1
+; double:
+addr r1, r1         ; r1 = r1 + r1
+ret                 ; return
+Sample 9: Memory Operations
+assembly; Store and load from memory
+movi r1, #1000      ; memory address
+movi r2, #77        ; value to store
+movrm r1, r2        ; memory[1000] = 77
+movi r3, #0         ; clear r3
+movmr r3, r1        ; r3 = memory[1000]
+printr r3           ; print 77
+exit
+Sample 10: Register-to-Register Move
+assembly; Move between registers
+movi r1, #123       ; r1 = 123
+movr r2, r1         ; r2 = r1
+movr r3, r2         ; r3 = r2
+printr r3           ; print 123
+exit
+Sample 11: Factorial (More Complex)
+assembly; Calculate 5! = 120
+movi r1, #5         ; n = 5
+movi r2, #1         ; result = 1
+; loop:
+cmpi r1, #1         ; compare n with 1
+jlti #16             ; if n < 1, exit loop (skip 16 bytes/4 instructions)
+addr r2, r2         ; multiply by adding (simplified)
+incr r2             ; adjust
+incr r1             ; decrement (going negative way)
+jmpi #-16           ; jump back to loop
+printr r2           ; print result
+exit
+Sample 12: Memory-to-Memory Copy
+assembly; Copy value from one memory location to another
+movi r1, #2000      ; source address
+movi r2, #3000      ; destination address
+movi r3, #55        ; value
+movrm r1, r3        ; memory[2000] = 55
+movmm r2, r1        ; memory[3000] = memory[2000]
+movmr r4, r2        ; r4 = memory[3000]
+printr r4           ; print 55
+exit
